@@ -13,9 +13,13 @@ function useStick() {
   useEffect(() => {
     const cards = Array.from(document.querySelectorAll<HTMLElement>('.stack .spot'));
     const small = window.matchMedia('(max-width: 1100px), (max-height: 759px)');
+    const phone = window.matchMedia('(max-width: 820px)');
+    let lastWidth = 0;
     const set = () => {
       // every card the height of the tallest one, re-measured at each size
-      cards.forEach((card) => { card.style.minHeight = ''; });
+      cards.forEach((card) => { card.style.minHeight = ''; card.style.removeProperty('--stick'); });
+      // phones: the cards simply scroll (taller than the screen, and the address bar changes its height while scrolling)
+      if (phone.matches) return;
       const tallest = Math.max(...cards.map((c) => c.offsetHeight));
       cards.forEach((card) => { card.style.minHeight = tallest + 'px'; });
       stick();
@@ -25,10 +29,12 @@ function useStick() {
       const step = small.matches ? 80 + i * 12 : 88 + i * 16;
       card.style.setProperty('--stick', Math.min(step, window.innerHeight - card.offsetHeight - 12) + 'px');
     });
-    set();
-    window.addEventListener('resize', set);
+    // a phone's address bar showing or hiding changes only the height: don't re-measure for that
+    const onResize = () => { if (window.innerWidth === lastWidth && phone.matches) return; lastWidth = window.innerWidth; set(); };
+    onResize();
+    window.addEventListener('resize', onResize);
     window.addEventListener('load', set);
-    return () => { window.removeEventListener('resize', set); window.removeEventListener('load', set); };
+    return () => { window.removeEventListener('resize', onResize); window.removeEventListener('load', set); };
   }, []);
 }
 
@@ -43,6 +49,12 @@ function useReveal() {
     items.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
+}
+
+/** Reveal on scroll alone, for pages without the home page's motion. */
+export function RevealOnScroll() {
+  useReveal();
+  return null;
 }
 
 // Scroll-driven motion for the whole page. Without it (reduced motion) the plain reveal runs.
@@ -217,9 +229,10 @@ export function ScrollMotion() {
         const tl = gsap.timeline({ scrollTrigger: { trigger: spot, start: 'top 80%', toggleActions: 'play none none none' } });
         tl.from(spot.querySelector('.spot-copy'), { y: 24, opacity: 0, duration: 0.6, ease: 'power2.out' });
         const art = spot.querySelector('.spot-art');
-        if (art) tl.from(art, { x: 48, opacity: 0, duration: 0.9, ease: 'expo.out' }, 0.1);
+        // sideways on wide screens; upwards on phones, where a sideways start would widen the page
+        if (art) tl.from(art, window.innerWidth > 820 ? { x: 48, opacity: 0, duration: 0.9, ease: 'expo.out' } : { y: 24, opacity: 0, duration: 0.6, ease: 'power2.out' }, 0.1);
       });
-      mm.add('(max-width: 1100px), (max-height: 759px)', () => {
+      mm.add('(min-width: 821px) and (max-width: 1100px), (min-width: 821px) and (max-height: 759px)', () => {
         spots.forEach((spot, i) => {
           const next = spots[i + 1];
           if (!next) return;

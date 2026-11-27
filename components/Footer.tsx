@@ -18,7 +18,7 @@ export function Footer({ base = '' }: { base?: string }) {
           <ul className="foot-links">
             <li><a href={base + '#product'}>Product</a></li>
             <li><a href={base + '#network'}>Network</a></li>
-            <li><a href={base + '#pricing'}>Pricing</a></li>
+            <li><a href="/pricing">Pricing</a></li>
             <li><a href={base + '#compare'}>Compare</a></li>
           </ul>
         </div>

@@ -39,7 +39,7 @@ const sections: LegalSection[] = [
       <ul>
         <li>Prices are in naira, per company, per month, as shown on our pricing page or agreed with you in writing. VAT (currently 7.5%) is added.</li>
         <li>Subscriptions are billed monthly in advance. There is no minimum term.</li>
-        <li>A one-off setup (installation) fee applies when you join. It pays for moving you in, setting up and training, and is not refundable.</li>
+        <li>A one-off installation fee applies to every plan. It pays for moving you in, setting up and training, and is not refundable.</li>
         <li>Invoices are due within 7 days unless your invoice says otherwise. If an invoice stays unpaid after we have reminded you, we may limit or pause the service until it is paid. We will warn you before we do.</li>
         <li>Going over your plan&rsquo;s limits (for example number of customers) may need a higher plan or extra charges shown in the dashboard or on your invoice.</li>
         <li>We may change prices with at least 30 days&rsquo; notice. A change applies from your next billing month after the notice ends.</li>

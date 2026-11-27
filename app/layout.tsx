@@ -10,7 +10,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variab
 
 export const metadata: Metadata = {
   title: 'ISPDock — Run your whole ISP from one place',
-  description: 'Billing, payments, customers, support and your network in one platform built for Nigerian internet service providers. From ₦150 per customer a month.',
+  description: 'Billing, payments, customers, support and your network in one platform built for Nigerian internet service providers. From ₦25,000 a month.',
   icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
   openGraph: {
     title: 'ISPDock — Run your whole ISP from one place',

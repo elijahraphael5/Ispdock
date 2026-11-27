@@ -26,7 +26,7 @@ const sections: LegalSection[] = [
   },
   {
     id: 'setup', title: 'Setup (installation) fee',
-    body: <p>The one-off setup fee is not refundable. It pays for work done for you as soon as you join: moving your customers in, connecting your equipment, setting up your addresses and email, and training your staff.</p>,
+    body: <p>The one-off installation fee is not refundable. It pays for work done for you as soon as you join: moving your customers in, connecting your equipment, setting up your addresses and email, and training your staff.</p>,
   },
   {
     id: 'exceptions', title: 'When we do refund',

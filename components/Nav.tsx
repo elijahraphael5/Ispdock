@@ -4,10 +4,10 @@ import { useEffect, useState } from 'react';
 import { Mark } from './Mark';
 import { ContactLink } from './ContactLink';
 
-const LINKS = [['#product', 'Product'], ['#network', 'Network'], ['#pricing', 'Pricing'], ['#faq', 'FAQ']];
+const LINKS = [['#product', 'Product'], ['#network', 'Network'], ['/pricing', 'Pricing'], ['#faq', 'FAQ']];
 
 // `base` = '/' on pages other than the home page, so the section links lead back to it
-export function Nav({ base = '' }: { base?: string }) {
+export function Nav({ base = '', current }: { base?: string; current?: string }) {
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(false);
 
@@ -45,7 +45,7 @@ export function Nav({ base = '' }: { base?: string }) {
         <a className="brand" href={base ? '/' : '#top'} aria-label="ISPDock home"><Mark /><span>ISPDock</span></a>
         <nav aria-label="Main">
           <ul className={'nav-links' + (open ? ' open' : '')} id="navLinks" onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); }}>
-            {LINKS.map(([href, text]) => <li key={href}><a href={base + href}>{text}</a></li>)}
+            {LINKS.map(([href, text]) => <li key={href}><a href={href.startsWith('/') ? href : base + href} aria-current={href === current ? 'page' : undefined}>{text}</a></li>)}
           </ul>
         </nav>
         <button className="theme-btn" type="button" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={flip}>

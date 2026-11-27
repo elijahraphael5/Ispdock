@@ -8,9 +8,8 @@ import { Manifesto } from '@/components/Manifesto';
 import { MoveOver } from '@/components/MoveOver';
 import { Nav } from '@/components/Nav';
 import { Network } from '@/components/Network';
-import { Pricing } from '@/components/Pricing';
+import { PricingTeaser } from '@/components/PricingTeaser';
 import { Product } from '@/components/Product';
-import { Magnetic } from '@/components/Magnetic';
 import { GlassFx } from '@/components/GlassFx';
 import { ScrollMotion } from '@/components/ScrollMotion';
 import { SmoothScroll } from '@/components/SmoothScroll';
@@ -32,7 +31,7 @@ export default function Home() {
         <Product />
         <Spotlights />
         <Network />
-        <Pricing />
+        <PricingTeaser />
         <Compare />
         <MoveOver />
         <Faq />
@@ -41,7 +40,6 @@ export default function Home() {
       <Footer />
       <SmoothScroll />
       <ScrollMotion />
-      <Magnetic />
       <GlassFx />
     </>
   );

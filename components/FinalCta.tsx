@@ -1,7 +1,7 @@
 import { CONTACT_EMAIL } from '@/lib/site';
 import { ContactLink } from './ContactLink';
 
-export function FinalCta() {
+export function FinalCta({ pricing = '/pricing' }: { pricing?: string | null }) {
   return (
     <section className="section final">
       <div className="wrap grid reveal">
@@ -10,7 +10,7 @@ export function FinalCta() {
         <p className="lede col-text">We&apos;ll show you your dashboard with your plans in it, and answer every question about moving over.</p>
         <div className="cta-row col-main">
           <ContactLink className="btn btn-primary">Book a demo <span className="arr" aria-hidden="true">→</span></ContactLink>
-          <a className="btn btn-ghost" href="#pricing">See pricing</a>
+          {pricing ? <a className="btn btn-ghost" href={pricing}>See pricing</a> : null}
         </div>
         <address className="contact col-main" id="contact">
           <p className="label">Contact</p>

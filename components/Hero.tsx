@@ -24,7 +24,7 @@ export function Hero() {
         <div className="hero-copy reveal">
           <div className="cta-row">
             <ContactLink className="btn btn-primary">Book a demo <span className="arr" aria-hidden="true">→</span></ContactLink>
-            <a className="btn btn-ghost" href="#pricing">See pricing</a>
+            <a className="btn btn-ghost" href="/pricing">See pricing</a>
           </div>
         </div>
       </div>

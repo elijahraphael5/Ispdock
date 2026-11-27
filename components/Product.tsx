@@ -19,7 +19,7 @@ export function Product() {
   return (
     <section className="section" id="product">
       <div className="wrap grid">
-        <Head label="Product · 12 tools" title="Everything outside the network." muted="Already included." lede="Every plan runs the whole business, so you never outgrow us because billing or accounting is missing." />
+        <Head label="Product · 12 tools" title="Everything outside the network." muted="In one place." lede="Billing, payments, the portal and support come with every plan. Each plan up adds more of the rest, and Enterprise has all of it." />
         <ol className="index">
           {TOOLS.map(([title, text, tags], i) => (
             <li className="reveal" key={title}>
