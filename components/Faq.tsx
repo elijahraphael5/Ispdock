@@ -1,6 +1,6 @@
 import { Head } from './Head';
 
-const QA = [
+export const QA: [string, string][] = [
   ["Does the customers' money go through ISPDock?", 'No. You connect your own Paystack, Monnify or OPay account, and payments go straight to you. ISPDock only bills you for the platform.'],
   ['Which routers does it work with?', 'MikroTik on RouterOS 6 or 7, for PPPoE, static IP, hotspot and MAC logins, plus router monitoring; one pasted line sets a router up. Other devices can be monitored by ping and ports. Fibre OLTs from Huawei and ZTE are supported in Enterprise.'],
   ['Can I keep my own domain?', 'Yes. Your staff and customers use addresses on your domain, such as admin.yourisp.com and my.yourisp.com. You add one record at your domain provider and we take care of the rest.'],

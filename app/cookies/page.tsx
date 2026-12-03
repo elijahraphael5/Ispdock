@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { LegalPage, type LegalSection } from '@/components/LegalPage';
 import { CONTACT_EMAIL } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Cookie policy — ISPDock',
-  description: 'The cookies and browser storage ISPDock uses, and how to control them.',
-};
+export const metadata: Metadata = pageMeta('/cookies', 'Cookie policy — ISPDock', 'The cookies and browser storage ISPDock uses, and how to control them.');
 
 const mail = <a href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>;
 

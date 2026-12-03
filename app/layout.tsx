@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { CookieBanner } from '@/components/CookieBanner';
+import { JsonLd } from '@/components/JsonLd';
+import { organization, SHARE_IMAGE, SITE_NAME, SITE_URL, website } from '@/lib/seo';
+import { PLANS } from '@/lib/site';
 
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--ff-inter', display: 'swap' });
 // Variable font (every weight from 100 to 900): the footer wordmark morphs along its weight axis
@@ -9,14 +12,13 @@ const tight = Inter_Tight({ subsets: ['latin'], variable: '--ff-tight', display:
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--ff-mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'ISPDock — Run your whole ISP from one place',
-  description: 'Billing, payments, customers, support and your network in one platform built for Nigerian internet service providers. From ₦45,000 a month.',
-  icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
-  openGraph: {
-    title: 'ISPDock — Run your whole ISP from one place',
-    description: 'Billing, payments, customers, support and your network in one platform built for Nigerian ISPs.',
-    type: 'website',
-  },
+  metadataBase: new URL(SITE_URL),
+  title: 'ISP Billing & Management Software in Nigeria | ISPDock',
+  description: `Billing, payments, customers, support and your network in one platform built for Nigerian internet service providers. From ₦${PLANS[0].price.toLocaleString('en')} a month.`,
+  applicationName: SITE_NAME,
+  icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' }, apple: '/logo.png' },
+  openGraph: { siteName: SITE_NAME, locale: 'en_NG', type: 'website', images: [SHARE_IMAGE] },
+  twitter: { card: 'summary_large_image', images: [SHARE_IMAGE.url] },
 };
 
 export const viewport: Viewport = {
@@ -34,9 +36,10 @@ const BOOT = "document.documentElement.classList.add('js');try{var t=localStorag
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${tight.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en-NG" className={`${inter.variable} ${tight.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+        <JsonLd data={[organization, website]} />
       </head>
       {/* browser extensions add attributes to body before React loads */}
       <body suppressHydrationWarning>{children}<CookieBanner /></body>

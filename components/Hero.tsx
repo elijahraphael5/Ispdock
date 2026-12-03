@@ -16,12 +16,12 @@ export function Hero() {
   return (
     <section className="hero">
       <div className="wrap grid">
-        <p className="label rail reveal"><span className="dot"></span>For ISPs in Nigeria</p>
-        <h1 className="hero-title reveal">
-          <span className="sr-only">One dock for your billing, payments, customers, support and network.</span>
+        <p className="label rail hero-in"><span className="dot"></span>For ISPs in Nigeria</p>
+        <h1 className="hero-title hero-in">
+          <span className="sr-only">ISP billing software for Nigeria: one dock for your billing, payments, customers, support and network.</span>
           <span aria-hidden="true">One dock for<br />your <Typed words={['billing.', 'payments.', 'customers.', 'support.', 'network.']} initial="whole ISP." /><span className="caret"></span></span>
         </h1>
-        <div className="hero-copy reveal">
+        <div className="hero-copy hero-in">
           <div className="cta-row">
             <ContactLink className="btn btn-primary">Book a demo <span className="arr" aria-hidden="true">→</span></ContactLink>
             <a className="btn btn-ghost" href="/pricing">See pricing</a>

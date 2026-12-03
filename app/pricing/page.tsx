@@ -1,15 +1,20 @@
 import type { Metadata } from 'next';
 import { FinalCta } from '@/components/FinalCta';
 import { Footer } from '@/components/Footer';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbs, pageMeta, PRICING_SHARE_IMAGE, software } from '@/lib/seo';
+import { PLANS } from '@/lib/site';
 import { Nav } from '@/components/Nav';
 import { PricingPage } from '@/components/PricingPage';
 import { RevealOnScroll } from '@/components/ScrollMotion';
 import { SmoothScroll } from '@/components/SmoothScroll';
 
-export const metadata: Metadata = {
-  title: 'Pricing — ISPDock',
-  description: 'Four plans from ₦45,000 a month. Each plan moves more of your router work into the dashboard; on Enterprise, nothing is left on the router. Almost 2 months free when you pay yearly.',
-};
+export const metadata: Metadata = pageMeta(
+  '/pricing',
+  `ISPDock Pricing: ISP Billing Software Plans from ₦${PLANS[0].price.toLocaleString('en')}`,
+  `Four plans from ₦${PLANS[0].price.toLocaleString('en')} a month. Each plan moves more of your router work into the dashboard; on Enterprise, nothing is left on the router. Almost 2 months free when you pay yearly.`,
+  PRICING_SHARE_IMAGE,
+);
 
 export default function Pricing() {
   return (
@@ -23,6 +28,7 @@ export default function Pricing() {
       <Footer base="/" />
       <SmoothScroll />
       <RevealOnScroll />
+      <JsonLd data={[software, breadcrumbs([['ISPDock', '/'], ['Pricing', '/pricing']])]} />
     </>
   );
 }
