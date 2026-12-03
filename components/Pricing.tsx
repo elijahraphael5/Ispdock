@@ -67,7 +67,7 @@ export function Pricing({ yearly, setYearly }: { yearly: boolean; setYearly: (y:
             <label id="calcLabel" htmlFor="custCount">How many customers do you have?</label>
             <div className="bill" role="group" aria-label="How you pay">
               <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Monthly</button>
-              <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Yearly <em>save 15%</em></button>
+              <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Yearly <em>almost 2 months free</em></button>
             </div>
           </div>
           <div className="calc-row">
@@ -102,8 +102,8 @@ export function Pricing({ yearly, setYearly }: { yearly: boolean; setYearly: (y:
                 <div className="plan-pane">
                   <h3>{p.name}</h3>
                   <p className="plan-promise">{p.promise}</p>
-                  <p className="price"><strong>{naira(perMonth(p, yearly))}</strong><span>/month</span></p>
-                  <p className="price-note">{yearly ? <>{naira(p.price * 12 * (1 - YEAR_OFF))} a year, 15% off</> : <>Up to {p.limit.toLocaleString('en-NG')} customers</>}</p>
+                  <p className="price">{ent ? <span>from </span> : null}<strong>{naira(perMonth(p, yearly))}</strong><span>/month</span></p>
+                  <p className="price-note">{yearly ? <>{naira(p.price * 12 * (1 - YEAR_OFF))} a year, almost 2 months free</> : <>Up to {p.limit.toLocaleString('en-NG')} customers</>}</p>
                   <span className="fit">Cheapest for {n.toLocaleString('en-NG')} customers</span>
                   <div className="plan-jobs">
                     <Meter plan={p.key} />

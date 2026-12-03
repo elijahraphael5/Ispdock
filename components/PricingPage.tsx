@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, useState } from 'react';
-import { FEATURE_GROUPS, INSTALL, PLANS, ROUTER_JOBS, TOP, YEAR_OFF, has, naira, routerShare, type Plan, type PlanKey } from '@/lib/site';
+import { FEATURE_GROUPS, INSTALL, OWN_SERVER, PLANS, STARTER_INSTALL, ROUTER_JOBS, TOP, YEAR_OFF, has, naira, routerShare, type Plan, type PlanKey } from '@/lib/site';
 import { Compare } from './Compare';
 import { ContactLink } from './ContactLink';
 import { JOBS, Meter, Pricing, perMonth } from './Pricing';
@@ -47,10 +47,10 @@ const FAQ: Array<[string, string]> = [
   ['What counts as a customer?', 'Each customer account in your dashboard, active or suspended. Accounts you delete stop counting from the next month.'],
   ['What happens when I pass my plan’s limit?', 'Nothing stops. Each customer over the limit is added to the month’s bill at your plan’s rate, and the dashboard tells you when the next plan would cost less.'],
   ['Can I change plan?', 'Yes. Tell us and we switch it. Moving up gives you the new tools straight away.'],
-  ['How does paying yearly work?', 'You pay twelve months at once, with 15% taken off. The plan’s limits and extra-customer rate stay the same.'],
+  ['How does paying yearly work?', 'You pay twelve months at once and get almost 2 months free (15% off). The plan’s limits and extra-customer rate stay the same.'],
   ['Is VAT included?', 'No. Every price on this page is before 7.5% VAT, which is added to the invoice.'],
-  ['Why is there an installation fee?', 'It pays for real work: connecting your routers, bringing your customers in, setting up payments, your domain and emails, and training your team. It is paid once and is not refunded.'],
-  ['Is there a contract?', 'No. Pay monthly and stop when you want, or pay a year ahead for 15% off.'],
+  ['Why is there an installation fee?', 'It pays for real work: connecting your routers, bringing your customers in, setting up payments, your domain and emails, and training your team. It is paid once and is not refunded. On Starter you set up with our guide (one line on the MikroTik, customers imported from the router) and one call with us, so it is ₦100,000.'],
+  ['Is there a contract?', 'No. Pay monthly and stop when you want, or pay a year ahead and get almost 2 months free.'],
   ['Does my customers’ money pass through you?', 'No. Payments go to your own payment account. We only bill you for the platform.'],
 ];
 
@@ -59,9 +59,10 @@ const NAV: Array<[string, string]> = [['plans', 'Plans'], ['plan-by-plan', 'Plan
 /** Price lines in one plan's breakdown: a label, a bold figure and a short line under it. */
 function Rows({ p, yearly }: { p: Plan; yearly: boolean }) {
   const rows: Array<[string, string, string]> = [
-    ['Monthly', naira(perMonth(p, yearly)), yearly ? `paid yearly: ${naira(p.price * 12 * (1 - YEAR_OFF))} a year, 15% off` : `for up to ${num(p.limit)} customers`],
+    ['Monthly', (p.key === 'enterprise' ? 'from ' : '') + naira(perMonth(p, yearly)), yearly ? `paid yearly: ${naira(p.price * 12 * (1 - YEAR_OFF))} a year, almost 2 months free` : `for up to ${num(p.limit)} customers`],
     ['Each extra customer', '+ ' + naira(p.extra), `a month, for each customer over ${num(p.limit)}`],
-    ['Installation', naira(INSTALL), 'once, when you join'],
+    ['Installation', naira(p.install), p.install < INSTALL ? 'once: you set up with our guide and one call' : 'once, when you join; we move you in'],
+    ...(p.key === 'enterprise' ? [['Your own server', '+ ' + naira(OWN_SERVER), 'a month, if you want one'] as [string, string, string]] : []),
     ['Staff logins', count(p.staff), p.staff ? 'people who sign in to your dashboard' : 'as many as you need'],
     ['Routers', count(p.routers), p.routers ? 'MikroTik routers connected' : 'as many as you need'],
   ];
@@ -84,7 +85,7 @@ export function PricingPage() {
           <div className="col-main">
             <h1>Pay for the work you hand over.</h1>
             <p className="lede">Every plan bills your customers, takes their payments and cuts off and reconnects them by itself. Each plan up moves more of your team’s work off the router and into the dashboard, until on Enterprise nothing is left on the router at all.</p>
-            <p className="pp-terms"><span>Monthly, per company</span><span>Before 7.5% VAT</span><span>No contract</span><span>15% off yearly</span><span>{naira(INSTALL)} installation, once</span></p>
+            <p className="pp-terms"><span>Monthly, per company</span><span>Before 7.5% VAT</span><span>No contract</span><span>Almost 2 months free yearly</span><span>Installation once: {naira(STARTER_INSTALL)} on Starter, {naira(INSTALL)} on the others</span></p>
           </div>
         </div>
       </header>
@@ -214,12 +215,12 @@ export function PricingPage() {
               <thead>
                 <tr>
                   <th scope="col"><span className="sr-only">Feature</span></th>
-                  {PLANS.map((p) => <th scope="col" key={p.key} className={p.key === 'enterprise' ? 'col-top' : undefined}>{p.name}<small>{naira(perMonth(p, yearly))}/mo</small></th>)}
+                  {PLANS.map((p) => <th scope="col" key={p.key} className={p.key === 'enterprise' ? 'col-top' : undefined}>{p.name}<small>{p.key === 'enterprise' ? 'from ' : ''}{naira(perMonth(p, yearly))}/mo</small></th>)}
                 </tr>
               </thead>
               <tbody>
                 <tr className="grp"><th scope="colgroup" colSpan={5}>Size and price</th></tr>
-                {([['Customers included', (p: Plan) => num(p.limit)], ['Each extra customer', (p: Plan) => naira(p.extra)], ['Staff logins', (p: Plan) => count(p.staff)], ['Routers', (p: Plan) => count(p.routers)], ['Per customer at the limit', (p: Plan) => naira(p.price / p.limit)], ['Router jobs from the dashboard', (p: Plan) => `${routerShare(p.key)} of ${JOBS}`], ['Installation, once', () => naira(INSTALL)]] as const).map(([name, val]) => (
+                {([['Customers included', (p: Plan) => num(p.limit)], ['Each extra customer', (p: Plan) => naira(p.extra)], ['Staff logins', (p: Plan) => count(p.staff)], ['Routers', (p: Plan) => count(p.routers)], ['Per customer at the limit', (p: Plan) => naira(p.price / p.limit)], ['Router jobs from the dashboard', (p: Plan) => `${routerShare(p.key)} of ${JOBS}`], ['Installation, once', (p: Plan) => naira(p.install)]] as const).map(([name, val]) => (
                   <tr key={name}><th scope="row">{name}</th>{PLANS.map((p) => <td key={p.key} className={p.key === 'enterprise' ? 'col-top' : undefined}>{val(p)}</td>)}</tr>
                 ))}
                 {FEATURE_GROUPS.map((g) => (
@@ -249,7 +250,7 @@ export function PricingPage() {
         <div className="wrap grid">
           <header className="head reveal">
             <p className="label rail">Installation</p>
-            <h2 className="col-main">{naira(INSTALL)}, once, on every plan.</h2>
+            <h2 className="col-main">{naira(INSTALL)}, once. {naira(STARTER_INSTALL)} on Starter.</h2>
             <p className="lede col-text">You don’t set ISPDock up on your own. We move you in, usually within a week, and your customers notice one thing: a better portal.</p>
           </header>
           <ol className="pp-steps col-main reveal">
@@ -259,7 +260,7 @@ export function PricingPage() {
             <h3>How a bill is worked out</h3>
             <dl className="pp-rows">
               <div><dt>Growth, 1,200 customers</dt><dd><b>{naira(PLANS[1].price + 200 * PLANS[1].extra)}</b><small>{naira(PLANS[1].price)} + 200 extra customers × {naira(PLANS[1].extra)}</small></dd></div>
-              <div><dt>Business, paid yearly</dt><dd><b>{naira(PLANS[2].price * 12 * (1 - YEAR_OFF))}</b><small>a year instead of {naira(PLANS[2].price * 12)}: 15% off</small></dd></div>
+              <div><dt>Business, paid yearly</dt><dd><b>{naira(PLANS[2].price * 12 * (1 - YEAR_OFF))}</b><small>a year instead of {naira(PLANS[2].price * 12)}: almost 2 months free</small></dd></div>
               <div><dt>Enterprise, 7,000 customers</dt><dd><b>{naira(TOP.price)}</b><small>within the limit: about {naira(TOP.price / 7000)} per customer</small></dd></div>
               <div><dt>VAT</dt><dd><b>+ 7.5%</b><small>added to every invoice</small></dd></div>
             </dl>

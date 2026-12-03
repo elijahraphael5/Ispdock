@@ -1,4 +1,4 @@
-import { FEATURE_GROUPS, INSTALL, KEY, PLANS, ROUTER_JOBS, naira, routerShare } from '@/lib/site';
+import { FEATURE_GROUPS, INSTALL, KEY, STARTER_INSTALL, PLANS, ROUTER_JOBS, naira, routerShare } from '@/lib/site';
 import { Head } from './Head';
 import { Meter } from './Pricing';
 
@@ -10,7 +10,7 @@ export function PricingTeaser() {
   return (
     <section className="section" id="pricing">
       <div className="wrap grid">
-        <Head label="Pricing" title="Every plan runs your ISP." muted="Enterprise runs your network too." lede={`Monthly, before 7.5% VAT, no contract, 15% off yearly. ${naira(INSTALL)} installation, once. Each plan moves more of your router work into the dashboard.`} />
+        <Head label="Pricing" title="Every plan runs your ISP." muted="Enterprise runs your network too." lede={`Monthly, before 7.5% VAT, no contract, almost 2 months free when you pay yearly. Installation once: ${naira(STARTER_INSTALL)} on Starter, ${naira(INSTALL)} on the others. Each plan moves more of your router work into the dashboard.`} />
         <ul className="teaser reveal">
           {PLANS.map((p) => (
             <li key={p.key} className={p.key === 'enterprise' ? 'is-top' : undefined}>
