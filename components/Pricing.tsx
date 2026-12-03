@@ -77,7 +77,7 @@ export function Pricing({ yearly, setYearly }: { yearly: boolean; setYearly: (y:
           </div>
           <div id="calcOut" className="calc-out" aria-live="polite">
             {!best ? (
-              <p><b>Enterprise</b>, priced for your size above {TOP.limit.toLocaleString('en-NG')} customers, with its own server. <ContactLink>Talk to us</ContactLink>.</p>
+              <p><b>Enterprise</b>, priced for your size above {TOP.limit.toLocaleString('en-NG')} customers. <ContactLink>Talk to us</ContactLink>.</p>
             ) : (
               <>
                 <p>
@@ -102,7 +102,7 @@ export function Pricing({ yearly, setYearly }: { yearly: boolean; setYearly: (y:
                 <div className="plan-pane">
                   <h3>{p.name}</h3>
                   <p className="plan-promise">{p.promise}</p>
-                  <p className="price">{ent ? <span>from </span> : null}<strong>{naira(perMonth(p, yearly))}</strong><span>/month</span></p>
+                  <p className="price"><strong>{naira(perMonth(p, yearly))}</strong><span>/month</span></p>
                   <p className="price-note">{yearly ? <>{naira(p.price * 12 * (1 - YEAR_OFF))} a year, almost 2 months free</> : <>Up to {p.limit.toLocaleString('en-NG')} customers</>}</p>
                   <span className="fit">Cheapest for {n.toLocaleString('en-NG')} customers</span>
                   <div className="plan-jobs">
