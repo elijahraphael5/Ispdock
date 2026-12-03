@@ -8,7 +8,7 @@ import { SmoothScroll } from '@/components/SmoothScroll';
 
 export const metadata: Metadata = {
   title: 'Pricing — ISPDock',
-  description: 'Four plans from ₦25,000 a month. Each plan moves more of your router work into the dashboard; on Enterprise, nothing is left on the router. Almost 2 months free when you pay yearly.',
+  description: 'Four plans from ₦45,000 a month. Each plan moves more of your router work into the dashboard; on Enterprise, nothing is left on the router. Almost 2 months free when you pay yearly.',
 };
 
 export default function Pricing() {

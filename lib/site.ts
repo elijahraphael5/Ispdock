@@ -21,10 +21,10 @@ export type Plan = {
   staff: number | null; routers: number | null; promise: string; for: string;
 };
 export const PLANS: Plan[] = [
-  { key: 'starter', name: 'Starter', price: 25000, limit: 200, extra: 100, staff: 5, routers: 3, promise: 'Bill and get paid.', for: 'For a new ISP or a hotspot business. Billing and logins run here; most router work is still done on the router.' },
-  { key: 'growth', name: 'Growth', price: 95000, limit: 1000, extra: 100, staff: 15, routers: 10, promise: 'Run the office from one screen.', for: 'For an ISP with a few areas and a small team. Money, messages and reports move into the dashboard.' },
-  { key: 'business', name: 'Business', price: 230000, limit: 3000, extra: 80, staff: 40, routers: 30, promise: 'Fix faults from the dashboard.', for: 'For an established ISP with engineers. Most faults are found and fixed from the dashboard.' },
-  { key: 'enterprise', name: 'Enterprise', price: 450000, limit: 7500, extra: 60, staff: null, routers: null, promise: 'The dashboard runs the network.', for: 'For ISPs that want every daily job in one place: no Winbox, no hunting, money found for you.' },
+  { key: 'starter', name: 'Starter', price: 45000, limit: 200, extra: 150, staff: 5, routers: 3, promise: 'Bill and get paid.', for: 'For a new ISP or a hotspot business. Billing and logins run here; most router work is still done on the router.' },
+  { key: 'growth', name: 'Growth', price: 160000, limit: 1000, extra: 130, staff: 15, routers: 10, promise: 'Run the office from one screen.', for: 'For an ISP with a few areas and a small team. Money, messages and reports move into the dashboard.' },
+  { key: 'business', name: 'Business', price: 380000, limit: 3000, extra: 100, staff: 40, routers: 30, promise: 'Fix faults from the dashboard.', for: 'For an established ISP with engineers. Most faults are found and fixed from the dashboard.' },
+  { key: 'enterprise', name: 'Enterprise', price: 750000, limit: 7500, extra: 80, staff: null, routers: null, promise: 'The dashboard runs the network.', for: 'For ISPs that want every daily job in one place: no Winbox, no hunting, money found for you.' },
 ];
 export const TOP = PLANS[PLANS.length - 1];
 /** The one-off installation, the same on every plan. */
