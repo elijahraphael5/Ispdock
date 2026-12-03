@@ -92,7 +92,6 @@ export function PricingPage() {
       <nav className="pp-nav" aria-label="On this page">
         <div className="wrap">
           <ul>{NAV.map(([id, t]) => <li key={id}><a href={'#' + id}>{t}</a></li>)}</ul>
-          <ContactLink className="btn btn-primary btn-sm">Book a demo</ContactLink>
         </div>
       </nav>
 

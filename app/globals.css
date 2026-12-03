@@ -1301,7 +1301,6 @@ html[data-theme='dark'] .matrix .yes { background-image: url("data:image/svg+xml
   .teaser, .pp-pillars, .pp-split, .pp-new, .pp-steps, .teaser-base { grid-template-columns: 1fr; }
   .teaser-base { padding: 22px 20px; }
   .teaser-base .cta-row { flex-wrap: wrap; }
-  .pp-nav .btn { display: none; }
   .pp-nav .wrap { min-height: 48px; }
   .pp-plan-side, .pp-plan-main { padding: 24px 20px; }
   .pp-hero .label { padding-top: 0; margin-bottom: 16px; }
