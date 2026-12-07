@@ -1,6 +1,6 @@
 import { COMPANY, CONTACT_EMAIL, LEGAL_PAGES } from '@/lib/site';
 import { CookieSettingsButton } from './CookieBanner';
-import { Mark } from './Mark';
+import { Logo } from './Mark';
 import { Wordmark } from './Wordmark';
 import { Year } from './Year';
 
@@ -10,7 +10,7 @@ export function Footer({ base = '' }: { base?: string }) {
     <footer className="foot">
       <div className="wrap grid foot-in">
         <div className="rail">
-          <a className="brand" href={base ? '/' : '#top'}><Mark /><span>ISPDock</span></a>
+          <a className="brand" href={base ? '/' : '#top'} aria-label="ISPDock home"><Logo /></a>
           <p className="fine">Software for internet service providers.</p>
         </div>
         <div className="foot-col">

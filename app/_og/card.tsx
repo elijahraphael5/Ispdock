@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { ICON_PATH, LOGO_VIEWBOX, WORD_PATH } from '@/lib/logo';
 
 // The share card (WhatsApp, LinkedIn, X, Slack previews), drawn at build time. Same look as the site:
 // white page, the blue mark, one big statement, a blue strip along the bottom.
@@ -19,10 +20,21 @@ export async function fonts() {
 
 /** The ISPDock mark in the site's light-mode accent (the cards and logo.png are always on white). */
 export const MARK_BLUE = '#2B50EC';
+/** The ISPDock icon (square, centred) for logo.png and home-screen icons. */
 export function Logo({ size }: { size: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 219.766 221.368">
-      <path fill={MARK_BLUE} d="M0 221.368L0 127.015L163.425 221.368ZM219.588 214.574L106.657 149.373L219.588 149.373ZM0 127.015L0 93.079L219.766 93.079L219.766 127.015ZM219.766 93.079L58.549 0L219.766 0ZM0 69.467L0 4.236L112.984 69.467Z" />
+    <svg width={size} height={size} viewBox="-2 -3.5 86.62 86.62">
+      <path fill={MARK_BLUE} d={ICON_PATH} />
+    </svg>
+  );
+}
+
+/** The full logo (icon + name) on white: the share cards and the emails' logo. `height` = its height. */
+export function FullLogo({ height }: { height: number }) {
+  return (
+    <svg width={Math.round((height * 287.5) / 79.62)} height={height} viewBox={LOGO_VIEWBOX}>
+      <path fill={MARK_BLUE} d={ICON_PATH} />
+      <path fill={TEXT} d={WORD_PATH} />
     </svg>
   );
 }
@@ -36,8 +48,7 @@ export function Card({ eyebrow, title, line, chips }: { eyebrow: string; title: 
 
       <div style={{ display: 'flex', flexDirection: 'column', flex: 1, padding: '64px 72px 0', position: 'relative' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-          <Logo size={56} />
-          <div style={{ fontSize: 34, fontWeight: 600, letterSpacing: -1 }}>ISPDock</div>
+          <FullLogo height={52} />
           <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10, fontSize: 20, color: MUTED, letterSpacing: 2, textTransform: 'uppercase' }}>
             <div style={{ width: 10, height: 10, background: MARK_BLUE }} />{eyebrow}
           </div>

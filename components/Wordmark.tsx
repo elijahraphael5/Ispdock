@@ -5,8 +5,8 @@ import { prefersStill } from '@/lib/site';
 
 const NAME = 'ISPDock';
 
-// The footer name set very large. Each letter's weight morphs in a slow wave (Inter Tight is a variable font),
-// filling in as it gets heavy; letters near the pointer swell and fill. Runs only while on screen.
+// The footer name set very large in the brand display face (Titan One). Each letter fills in a slow wave; letters near the
+// pointer fill. (Titan One has one weight, so the weight values below change nothing on their own.) Runs only while on screen.
 export function Wordmark() {
   const ref = useRef<HTMLDivElement>(null);
 

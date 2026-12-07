@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
+import { Inter, Inter_Tight, JetBrains_Mono, Titan_One } from 'next/font/google';
 import './globals.css';
 import { CookieBanner } from '@/components/CookieBanner';
 import { JsonLd } from '@/components/JsonLd';
@@ -9,6 +9,9 @@ import { PLANS } from '@/lib/site';
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--ff-inter', display: 'swap' });
 // Variable font (every weight from 100 to 900): the footer wordmark morphs along its weight axis
 const tight = Inter_Tight({ subsets: ['latin'], variable: '--ff-tight', display: 'swap' });
+// The brand display face (Titan One, SIL Open Font License: free for commercial and web use), close to the logo's
+// letters. A few brand moments only (hero word, plan names, footer name), never running text.
+const brandFace = Titan_One({ subsets: ['latin'], weight: '400', variable: '--ff-brand', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--ff-mono', display: 'swap' });
 
 export const metadata: Metadata = {
@@ -36,7 +39,7 @@ const BOOT = "document.documentElement.classList.add('js');try{var t=localStorag
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-NG" className={`${inter.variable} ${tight.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en-NG" className={`${inter.variable} ${tight.variable} ${mono.variable} ${brandFace.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
         <JsonLd data={[organization, website]} />

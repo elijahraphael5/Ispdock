@@ -168,6 +168,8 @@ a[data-contact] { cursor: pointer; }
 .nav-in { height: 64px; display: flex; align-items: center; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font: 700 1.15rem/1 var(--ff-tight), var(--ff-inter), sans-serif; letter-spacing: -0.02em; text-decoration: none !important; }
 .mark { width: 28px; height: 28px; flex: none; color: var(--accent); }
+.logo-full { height: 28px; width: auto; aspect-ratio: 287.5 / 79.62; flex: none; color: var(--text); display: block; }
+.logo-full-icon { fill: var(--accent); }
 .nav nav { margin-left: auto; }
 .nav-links { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
 .nav-links a { display: block; padding: 8px 14px; border-radius: 0; color: var(--text); font-size: 0.92rem; font-weight: 500; text-decoration: none; }
@@ -180,6 +182,8 @@ a[data-contact] { cursor: pointer; }
 .hero .grid > .label { grid-row: 1; margin-bottom: 28px; }
 .hero-title { grid-column: 1 / -1; grid-row: 2; }
 .typed { color: var(--accent); }
+/* The brand display face (Titan One) for a few brand moments: its one weight, never faked bold. */
+.hero-title .typed { font-family: var(--ff-brand), var(--ff-tight), sans-serif; font-weight: 400; font-synthesis: none; letter-spacing: -0.01em; }
 .caret { display: inline-block; width: .06em; height: .8em; margin-left: .05em; vertical-align: -0.02em; background: var(--accent); animation: blink 1.05s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .hero-copy { grid-column: 1 / -1; grid-row: 3; margin-top: 40px; }
@@ -502,7 +506,7 @@ a[data-contact] { cursor: pointer; }
 .foot-links a { color: var(--text); }
 .foot-base { padding-top: 20px; border-top: 1px solid var(--line); }
 .foot-top a { color: var(--muted); }
-.wordmark { font: 800 clamp(5rem, 24vw, 24rem)/.78 var(--ff-tight), sans-serif; letter-spacing: -0.065em; text-align: center; color: transparent; -webkit-text-stroke: 1.2px var(--faint); margin: 40px 0 -0.12em; user-select: none; white-space: nowrap; }
+.wordmark { font: 400 clamp(4rem, 19vw, 19rem)/.8 var(--ff-brand), var(--ff-tight), sans-serif; font-synthesis: none; letter-spacing: -0.02em; text-align: center; color: transparent; -webkit-text-stroke: 1.2px var(--faint); margin: 40px 0 -0.12em; user-select: none; white-space: nowrap; }
 
 /* Reveal on scroll (never under reduced motion) */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); }
@@ -1040,7 +1044,7 @@ html[data-theme='dark'] #pricing { --ent-bg: #1A2C8C; --ent-muted: #D5DDFF; --en
 .plan-pane { position: relative; display: flex; flex-direction: column; width: 100%; padding: 28px 24px 24px; background: var(--tint); clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%); }
 .plan-pane::before { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 2px transparent; transition: box-shadow .2s ease; }
 .plan.is-fit .plan-pane::before { box-shadow: inset 0 0 0 2px var(--accent); }
-.plan h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
+.plan h3 { font: 400 1.5rem/1.1 var(--ff-brand), var(--ff-tight), sans-serif; font-synthesis: none; letter-spacing: 0; }
 .plan-for { color: var(--muted); font-size: 0.9rem; margin: 4px 0 0; min-height: 6.4em; }
 .price { margin: 20px 0 0; display: flex; align-items: baseline; gap: 4px; }
 .price strong { font: 700 clamp(1.8rem, 2.4vw, 2.3rem)/1 var(--ff-tight), sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }

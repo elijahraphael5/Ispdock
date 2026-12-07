@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Mark } from './Mark';
+import { Logo } from './Mark';
 import { ContactLink } from './ContactLink';
 
 const LINKS = [['#product', 'Product'], ['#network', 'Network'], ['/pricing', 'Pricing'], ['#faq', 'FAQ']];
@@ -42,7 +42,7 @@ export function Nav({ base = '', current }: { base?: string; current?: string })
   return (
     <header className="nav" id="top">
       <div className="wrap nav-in">
-        <a className="brand" href={base ? '/' : '#top'} aria-label="ISPDock home"><Mark /><span>ISPDock</span></a>
+        <a className="brand" href={base ? '/' : '#top'} aria-label="ISPDock home"><Logo /></a>
         <nav aria-label="Main">
           <ul className={'nav-links' + (open ? ' open' : '')} id="navLinks" onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); }}>
             {LINKS.map(([href, text]) => <li key={href}><a href={href.startsWith('/') ? href : base + href} aria-current={href === current ? 'page' : undefined}>{text}</a></li>)}
