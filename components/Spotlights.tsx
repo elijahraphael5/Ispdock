@@ -15,7 +15,7 @@ const SPOTS = [
     ticks: ['Renew, change plan and pay in a few taps.', 'Chat with your team from any page.', 'Several connections under one account.'],
     Scene: PortalScene },
   { cls: ' spot-sun', label: 'Your brand', title: 'Your name on everything. Not ours.',
-    lede: 'Staff sign in at admin.yourisp.com and customers at my.yourisp.com. Your logo and colours run through the dashboard, the portal, every email and every invoice.',
+    lede: 'Staff sign in at admin.yourisp.com and customers at my.yourisp.com. Your logo is on every email and every invoice, and from Business up your logo and colours run through the dashboard and the portal too.',
     ticks: ['Five layouts and five dashboard designs to choose from.', 'Light and dark mode.', 'Sign-in screens with your own pictures and words.'],
     Scene: BrandScene },
   { cls: ' spot-violet', label: 'Support', title: 'Every question in one inbox.',

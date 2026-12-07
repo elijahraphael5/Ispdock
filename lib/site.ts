@@ -53,6 +53,7 @@ export const FEATURE_GROUPS: Array<{ title: string; key?: 'router'; items: Featu
     { name: 'IP lookup for police and NCC requests', note: 'Every session kept for 3 years, searched in seconds', from: 'growth' },
     { name: 'Field jobs on technicians’ phones', note: 'Steps, photos, signatures; routers tracked by serial number', from: 'business' },
     { name: 'Public API and webhooks', from: 'business' },
+    { name: 'Your logo and colours on the dashboard and portal', note: 'Starter and Growth show the ISPDock logo there; every email and invoice carries your logo on all plans', from: 'business' },
     { name: 'Email assistant that drafts support replies', from: 'enterprise' },
   ] },
   { title: 'Router work from the dashboard', key: 'router', items: [
