@@ -12,8 +12,8 @@ const sections: LegalSection[] = [
     id: 'who', title: 'Who we are',
     body: (
       <>
-        <p>ISPDock is a product of {COMPANY.legalName}, a company registered in Nigeria ({COMPANY.rc}) (&ldquo;Metasoft&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). This policy explains how we handle personal data when you visit ispdock.com, contact us, or use the ISPDock platform (the company dashboard, the customer portal and related apps).</p>
-        <p>We follow the Nigeria Data Protection Act 2023 (NDPA) and the rules of the Nigeria Data Protection Commission (NDPC). Questions about this policy or your data: {mail}.</p>
+        <p>ISPDock is a subsidiary of {COMPANY.legalName}, a company registered in Nigeria ({COMPANY.rc}) (&ldquo;Metasoft&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). This policy explains how we handle personal data when you visit ispdock.com, contact us, or use the ISPDock platform (the company dashboard, the customer portal and related apps).</p>
+        <p>We are governed by the Nigeria Data Protection Act 2023 (NDPA) and the rules of the Nigeria Data Protection Commission (NDPC). For questions about this policy or your data, contact: {mail}.</p>
       </>
     ),
   },
@@ -21,8 +21,8 @@ const sections: LegalSection[] = [
     id: 'roles', title: 'Our two roles',
     body: (
       <>
-        <p><b>We are the data controller</b> for data about visitors to this website, people who contact us or book a demo, and the internet service providers (&ldquo;companies&rdquo;) that subscribe to ISPDock and their staff users.</p>
-        <p><b>We are a data processor</b> for data about each company&rsquo;s own customers (their subscribers). The company decides why and how that data is used and is the controller of it; we store and process it only to run the platform for that company, on its instructions. If you are a customer of an internet provider that uses ISPDock, please contact your provider first about your data. We will help them answer you.</p>
+        <p><b>We are recognised as the data controller</b> for data pertaining to visitors to this website, people who contact us or book a demo, and the internet service providers (&ldquo;companies&rdquo;) that subscribe to ISPDock and their staff users.</p>
+        <p><b>We are recognised as the data processor</b> for data pertaining to each company&rsquo;s own customers (their subscribers). The company decides why and how that data is used and is regarded as the controller of such data; we store and process it only to run the platform for that company, on its instructions. If you are a customer of an internet provider that uses ISPDock, please contact your provider first about your data. We will help them attend to you.</p>
       </>
     ),
   },
@@ -30,11 +30,11 @@ const sections: LegalSection[] = [
     id: 'collect', title: 'What we collect',
     body: (
       <>
-        <p><b>Website visitors.</b> Our servers record basic technical data with each request (IP address, browser type, the page asked for, date and time) to keep the site running and secure. The site sets no cookies and uses no tracking or advertising tools (see our <a href="/cookies">cookie policy</a>).</p>
+        <p><b>Website visitors.</b> Our servers record basic technical data with each request (IP address, browser type, the page asked for, date and time) to keep the site secure and running. The site sets no cookies and uses no tracking or advertising tools (see our <a href="/cookies">cookie policy</a>).</p>
         <p><b>People who contact us.</b> What you send us: your name, email address, phone number, company and message. Demo bookings are made through Calendly, which collects the details you enter there under its own privacy policy and passes them to us.</p>
         <p><b>Companies and their staff.</b> Company name and registration details, addresses, contact and billing details, and for each staff user their name, email address, phone number, role, password (stored only as a one-way hash), two-step sign-in settings, sign-in times and the actions they take in the dashboard (kept in an audit log).</p>
-        <p><b>Payments to us.</b> Invoices and payment records for the subscription. Card and bank payments are taken by our payment provider; we never see or store full card numbers.</p>
-        <p><b>Data we process for companies</b> (as processor): their customers&rsquo; names, contact details, addresses and location, identity documents provided for verification, plans, invoices, payments, connection and usage records, equipment details, support tickets and chats, and messages the company sends them.</p>
+        <p><b>Payments to us.</b> Invoices and payment records for the subscription. Card and bank payments are taken by our payment provider; we never see or store full card details.</p>
+        <p><b>Data we process for companies</b> (as data processor): their customers&rsquo; names, contact details, addresses and location, identity documents provided for verification, plans, invoices, payments, connection and usage records, equipment details, support tickets and chats, and messages they receive from the company.</p>
       </>
     ),
   },
@@ -42,13 +42,13 @@ const sections: LegalSection[] = [
     id: 'use', title: 'Why we use it, and on what legal basis',
     body: (
       <ul>
-        <li><b>To provide the platform and our services</b> to the company that subscribed: performance of a contract.</li>
-        <li><b>To bill for the service</b> and keep financial records: performance of a contract and legal obligation (tax and accounting law).</li>
-        <li><b>To keep the platform secure</b> (sign-in protection, audit logs, fraud and abuse prevention, backups): legitimate interests, and our duty under the NDPA to protect data.</li>
-        <li><b>To reply to you and arrange demos</b>: legitimate interests, or steps you asked for before a contract.</li>
-        <li><b>To send service messages</b> (security alerts, invoices, changes to these terms): performance of a contract and legal obligation.</li>
-        <li><b>To improve the product</b> using aggregated, non-identifying figures: legitimate interests.</li>
-        <li><b>Optional marketing emails</b>, only with your consent, which you can withdraw at any time.</li>
+        <li><b>To provide the platform and our services</b> to our clients: performance of a contract.</li>
+        <li><b>To bill for the service</b> and maintain financial records: performance of a contract and compliance with legal obligations (tax and accounting law).</li>
+        <li><b>To secure the platform</b> (sign-in protection, audit logs, fraud and abuse prevention, backups): legitimate interests, and our statutory duty under the NDPA to protect data.</li>
+        <li><b>To respond to enquiries and arrange product demos</b>: legitimate interests, or taking steps at your request, prior to entering a contract.</li>
+        <li><b>To send service-related notifications</b> (security alerts, invoices, updates to these terms): performance of a contract and compliance with legal obligations.</li>
+        <li><b>To improve the product</b> using aggregated, non-identifying data: legitimate interests.</li>
+        <li><b>To send optional marketing emails</b>, only with your consent, which you can withdraw at any time.</li>
       </ul>
     ),
   },
