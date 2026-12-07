@@ -6,7 +6,7 @@ import { $, $$, count, money, tapAt } from '@/lib/scene';
 import { useScene } from './useScene';
 
 const METHODS = ['Bank transfer', 'Card', 'USSD', 'OPay'];
-const OPTS = [['#2B50EC', 'Bank transfer', '0123456789 · Wema'], ['#0B6B57', 'Card', 'Visa, Mastercard, Verve'], ['#E4572E', 'USSD', '*737# from any bank'], ['#12A4AF', 'OPay', 'Wallet']];
+const OPTS = [['#0071BC', 'Bank transfer', '0123456789 · Wema'], ['#0B6B57', 'Card', 'Visa, Mastercard, Verve'], ['#E4572E', 'USSD', '*737# from any bank'], ['#12A4AF', 'OPay', 'Wallet']];
 
 // Pick a way to pay, tap Pay, the gateway confirms, the money runs to the account,
 // the oldest bill is stamped paid and the rest lands in the wallet.
