@@ -2,13 +2,11 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 // The share card (WhatsApp, LinkedIn, X, Slack previews), drawn at build time. Same look as the site:
-// white page, the logo tile and its three bars, one big statement, the coloured bars as a strip.
+// white page, the blue mark, one big statement, a blue strip along the bottom.
 export const SIZE = { width: 1200, height: 630 };
 
-const INK = '#0B0C0E';
 const TEXT = '#0B1020';
 const MUTED = '#5B6272';
-const BARS = ['#4C8DF6', '#34A853', '#FBBC04'];
 
 export async function fonts() {
   const dir = join(process.cwd(), 'app/_og');
@@ -19,13 +17,13 @@ export async function fonts() {
   ];
 }
 
-/** The logo: a dark tile with three bars getting shorter (blue, green, yellow). */
+/** The ISPDock mark in its blue (the cards and logo.png are always on white). */
+export const MARK_BLUE = '#0071BC';
 export function Logo({ size }: { size: number }) {
-  const u = size / 32;
   return (
-    <div style={{ width: size, height: size, background: INK, display: 'flex', flexDirection: 'column', paddingLeft: 7 * u, paddingTop: 9 * u, gap: 2 * u }}>
-      {[18, 13, 8].map((w, i) => <div key={i} style={{ width: w * u, height: 4 * u, background: BARS[i] }} />)}
-    </div>
+    <svg width={size} height={size} viewBox="0 0 219.766 221.368">
+      <path fill={MARK_BLUE} d="M0 221.368L0 127.015L163.425 221.368ZM219.588 214.574L106.657 149.373L219.588 149.373ZM0 127.015L0 93.079L219.766 93.079L219.766 127.015ZM219.766 93.079L58.549 0L219.766 0ZM0 69.467L0 4.236L112.984 69.467Z" />
+    </svg>
   );
 }
 
@@ -41,7 +39,7 @@ export function Card({ eyebrow, title, line, chips }: { eyebrow: string; title: 
           <Logo size={56} />
           <div style={{ fontSize: 34, fontWeight: 600, letterSpacing: -1 }}>ISPDock</div>
           <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10, fontSize: 20, color: MUTED, letterSpacing: 2, textTransform: 'uppercase' }}>
-            <div style={{ width: 10, height: 10, background: BARS[1] }} />{eyebrow}
+            <div style={{ width: 10, height: 10, background: MARK_BLUE }} />{eyebrow}
           </div>
         </div>
 
@@ -56,9 +54,9 @@ export function Card({ eyebrow, title, line, chips }: { eyebrow: string; title: 
         </div>
       </div>
 
-      {/* the logo's three bars as the card's bottom edge */}
+      {/* the mark's blue as the card's bottom edge */}
       <div style={{ display: 'flex', height: 14 }}>
-        <div style={{ flex: 18, background: BARS[0] }} /><div style={{ flex: 13, background: BARS[1] }} /><div style={{ flex: 8, background: BARS[2] }} />
+        <div style={{ flex: 1, background: MARK_BLUE }} />
       </div>
     </div>
   );

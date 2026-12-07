@@ -1,10 +1,8 @@
+/** The ISPDock mark: blue on light pages, white in dark mode (colour set on .mark in globals.css). */
 export function Mark() {
   return (
-    <svg className="mark" viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" fill="var(--ink)" />
-      <rect x="7" y="9" width="18" height="4" fill="var(--c-blue)" />
-      <rect x="7" y="15" width="13" height="4" fill="var(--c-green)" />
-      <rect x="7" y="21" width="8" height="4" fill="var(--c-yellow)" />
+    <svg className="mark" viewBox="0 0 219.766 221.368" aria-hidden="true">
+      <path fill="currentColor" d="M0 221.368L0 127.015L163.425 221.368ZM219.588 214.574L106.657 149.373L219.588 149.373ZM0 127.015L0 93.079L219.766 93.079L219.766 127.015ZM219.766 93.079L58.549 0L219.766 0ZM0 69.467L0 4.236L112.984 69.467Z" />
     </svg>
   );
 }

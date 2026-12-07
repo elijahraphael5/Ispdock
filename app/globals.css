@@ -167,7 +167,9 @@ a[data-contact] { cursor: pointer; }
 @media (prefers-reduced-transparency: reduce) { .nav { background: var(--bg); backdrop-filter: none; } }
 .nav-in { height: 64px; display: flex; align-items: center; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font: 700 1.15rem/1 var(--ff-tight), var(--ff-inter), sans-serif; letter-spacing: -0.02em; text-decoration: none !important; }
-.mark { width: 30px; height: 30px; flex: none; }
+.mark { width: 28px; height: 28px; flex: none; color: #0071BC; }
+:root[data-theme="dark"] .mark { color: #FFFFFF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mark { color: #FFFFFF; } }
 .nav nav { margin-left: auto; }
 .nav-links { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
 .nav-links a { display: block; padding: 8px 14px; border-radius: 0; color: var(--text); font-size: 0.92rem; font-weight: 500; text-decoration: none; }
