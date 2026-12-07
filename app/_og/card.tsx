@@ -17,8 +17,8 @@ export async function fonts() {
   ];
 }
 
-/** The ISPDock mark in its blue (the cards and logo.png are always on white). */
-export const MARK_BLUE = '#0071BC';
+/** The ISPDock mark in the site's light-mode accent (the cards and logo.png are always on white). */
+export const MARK_BLUE = '#2B50EC';
 export function Logo({ size }: { size: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 219.766 221.368">

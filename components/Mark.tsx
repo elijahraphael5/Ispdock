@@ -1,4 +1,4 @@
-/** The ISPDock mark: blue on light pages, white in dark mode (colour set on .mark in globals.css). */
+/** The ISPDock mark: it takes the site's accent colour (.mark in globals.css), so it follows light and dark mode. */
 export function Mark() {
   return (
     <svg className="mark" viewBox="0 0 219.766 221.368" aria-hidden="true">
