@@ -17,7 +17,7 @@ export function Compare({ id = 'compare', label = 'Compare' }: { id?: string; la
             <caption className="sr-only">Monthly price per active customer</caption>
             <thead><tr><th scope="col">Platform</th><th scope="col">Per customer a month</th><th scope="col">Worth knowing</th></tr></thead>
             <tbody>
-              <tr className="us"><th scope="row">ISPDock</th><td><b>₦100 – ₦225</b></td><td>Billed in naira. Local payments included. No contract or minimum. Almost 2 months free when you pay a year ahead.</td></tr>
+              <tr className="us"><th scope="row">ISPDock</th><td><b>₦102 – ₦234</b></td><td>Billed in naira. Local payments included. No contract or minimum. Almost 2 months free when you pay a year ahead.</td></tr>
               {OTHERS.map(([name, href, price, note]) => (
                 <tr key={name}><th scope="row"><a href={href} rel="noopener" target="_blank">{name}</a></th><td>{price}</td><td>{note}</td></tr>
               ))}
